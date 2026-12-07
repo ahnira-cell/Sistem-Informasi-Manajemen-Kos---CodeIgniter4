@@ -1,0 +1,13 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Arahkan semua request ke folder public, kecuali yang sudah di sana
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Blokir akses langsung ke file sensitif
+<FilesMatch "^(\.env|composer\.(json|lock)|spark)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

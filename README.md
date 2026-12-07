@@ -1,69 +1,102 @@
-# CodeIgniter 4 Application Starter
+# 🏢 SIM-Kos Modern (Sistem Informasi Manajemen Kos)
 
-## What is CodeIgniter?
+Aplikasi web berbasis CRUD (*Create, Read, Update, Delete*) yang dibangun menggunakan framework **CodeIgniter 4** dan **Bootstrap 5** untuk mengotomatiskan pengelolaan kamar kos, administrasi penyewa, tagihan bulanan, verifikasi pembayaran digital, hingga pelaporan keuangan.
 
-CodeIgniter is a PHP full-stack web framework that is light, fast, flexible and secure.
-More information can be found at the [official site](https://codeigniter.com).
+---
 
-This repository holds a composer-installable app starter.
-It has been built from the
-[development repository](https://github.com/codeigniter4/CodeIgniter4).
+## ✨ Fitur Utama
 
-More information about the plans for version 4 can be found in [CodeIgniter 4](https://forum.codeigniter.com/forumdisplay.php?fid=28) on the forums.
+### 👨‍💼 Halaman Admin (Pemilik Kos)
+* **Dashboard Statistik & Okupansi:** Menampilkan ringkasan total unit kamar, jumlah kamar tersedia, bukti transfer yang menunggu konfirmasi, persentase tingkat hunian, serta total pemasukan bulan berjalan.
+* **Manajemen Unit Kamar (CRUD):** Mengelola nomor kamar, tipe fasilitas (VIP/Standar), tarif sewa bulanan, dan status ketersediaan (`Tersedia`, `Terisi`, `Perbaikan`).
+* **Manajemen Data Penyewa:** Pendaftaran penghuni baru yang terintegrasi otomatis dengan pembuatan akun login, penguncian status kamar menjadi `Terisi`, penerbitan tagihan bulan pertama, serta fitur *Checkout* saat kontrak berakhir.
+* **Tagihan Otomatis & Verifikasi Pembayaran:** Menerbitkan tagihan bulanan secara massal untuk seluruh penghuni aktif tanpa duplikasi, meninjau foto bukti transfer, dan mengonfirmasi status pelunasan.
+* **Cetak Kuitansi & Laporan Keuangan:** Mengunduh kuitansi resmi berformat **PDF** untuk transaksi lunas, serta memfilter rekapitulasi pemasukan bulanan/tahunan dan mengekspornya ke **PDF** atau **Excel (`.xls`)**.
 
-You can read the [user guide](https://codeigniter.com/user_guide/)
-corresponding to the latest version of the framework.
+### 🏠 Halaman Penghuni (Penyewa)
+* **Informasi Kamar Aktif:** Menampilkan nomor kamar yang ditempati, detail fasilitas, dan rincian biaya sewa bulanan.
+* **Pembayaran Digital & Cetak Bukti:** Melihat status tagihan bulanan, mengunggah foto struk bukti transfer secara langsung, dan mencetak kuitansi PDF setelah diverifikasi admin.
 
-## Installation & updates
+---
 
-`composer create-project codeigniter4/appstarter` then `composer update` whenever
-there is a new release of the framework.
+## 🛠️ Teknologi yang Digunakan
 
-When updating, check the release notes to see if there are any changes you might need to apply
-to your `app` folder. The affected files can be copied or merged from
-`vendor/codeigniter4/framework/app`.
+* **Backend:** PHP 8.x & CodeIgniter 4
+* **Database:** MySQL / MariaDB
+* **Frontend:** HTML5, CSS3, Bootstrap 5 (Lokal / Offline Ready)
+* **Pustaka Tambahan:** Dompdf (`dompdf/dompdf`) untuk pembuatan kuitansi dan laporan PDF
 
-## Setup
+---
 
-Copy `env` to `.env` and tailor for your app, specifically the baseURL
-and any database settings.
+## ⚙️ Panduan Instalasi & Menjalankan Proyek
 
-## Important Change with index.php
+### 1. Prasyarat Sistem
+* XAMPP / Laragon dengan versi **PHP >= 8.1**
+* Ekstensi PHP aktif: `intl`, `mbstring`, `mysqli`, dan **`zip`** (diperlukan oleh Composer)
+* Composer terinstal di sistem
 
-`index.php` is no longer in the root of the project! It has been moved inside the *public* folder,
-for better security and separation of components.
+### 2. Langkah Konfigurasi
+1. Clone repositori ini ke dalam direktori server lokal Anda (misalnya `C:\xampp\htdocs\`):
+   ```bash
+   git clone https://github.com ci4-uts
+   cd ci4-uts
+   ```
+2. Instal dependensi Composer:
+   ```bash
+   composer install
+   ```
+3. Buat database baru di phpMyAdmin dengan nama **`db_ci4-uts`**.
+4. Salin file `env` menjadi `.env`, lalu sesuaikan konfigurasi URL dan database:
+   ```env
+   CI_ENVIRONMENT = development
+   app.baseURL = 'http://localhost:8080/'
 
-This means that you should configure your web server to "point" to your project's *public* folder, and
-not to the project root. A better practice would be to configure a virtual host to point there. A poor practice would be to point your web server to the project root and expect to enter *public/...*, as the rest of your logic and the
-framework are exposed.
+   database.default.hostname = localhost
+   database.default.database = db_ci4-uts
+   database.default.username = root
+   database.default.password = 
+   database.default.DBDriver = MySQLi
+   ```
+5. **Setup Database (Pilih Salah Satu Cara):**
+   * **Cara A (Impor File `.sql`):** Impor file **`database/db_ci4-uts.sql`** langsung ke database `db_ci4-uts` melalui tab *Import* di phpMyAdmin.
+   * **Cara B (Migrasi & Seeder):** Jalankan perintah berikut di terminal proyek:
+     ```bash
+     php spark migrate
+     php spark db:seed UserSeeder
+     php spark db:seed KosSeeder
+     ```
+6. Pastikan folder `public/uploads/bukti` tersedia untuk menyimpan file gambar bukti transfer.
+7. Jalankan server pengembangan CodeIgniter 4:
+   ```bash
+   php spark serve
+   ```
+8. Buka browser dan akses alamat **`http://localhost:8080/login`**.
 
-**Please** read the user guide for a better explanation of how CI4 works!
+---
 
-## Repository Management
+## 🔐 Akun Demo
 
-We use GitHub issues, in our main repository, to track **BUGS** and to track approved **DEVELOPMENT** work packages.
-We use our [forum](http://forum.codeigniter.com) to provide SUPPORT and to discuss
-FEATURE REQUESTS.
+| Peran (Role) | Email | Kata Sandi | Hak Akses |
+| :--- | :--- | :--- | :--- |
+| **Admin (Pemilik Kos)** | `admin@kos.com` | `admin123` | Dashboard, Kamar, Penyewa, Verifikasi Bayar, Laporan |
+| **Penghuni Kos** | `budi@kos.com` | `penghuni123` | Info Kamar, Upload Bukti Transfer, Cetak Kuitansi |
 
-This repository is a "distribution" one, built by our release preparation script.
-Problems with it can be raised on our forum, or as issues in the main repository.
+---
 
-## Server Requirements
+## 📁 Struktur Direktori Penting
 
-PHP version 8.2 or higher is required, with the following extensions installed:
-
-- [intl](http://php.net/manual/en/intl.requirements.php)
-- [mbstring](http://php.net/manual/en/mbstring.installation.php)
-
-> [!WARNING]
-> - The end of life date for PHP 7.4 was November 28, 2022.
-> - The end of life date for PHP 8.0 was November 26, 2023.
-> - The end of life date for PHP 8.1 was December 31, 2025.
-> - If you are still using below PHP 8.2, you should upgrade immediately.
-> - The end of life date for PHP 8.2 will be December 31, 2026.
-
-Additionally, make sure that the following extensions are enabled in your PHP:
-
-- json (enabled by default - don't turn it off)
-- [mysqlnd](http://php.net/manual/en/mysqlnd.install.php) if you plan to use MySQL
-- [libcurl](http://php.net/manual/en/curl.requirements.php) if you plan to use the HTTP\CURLRequest library
+```text
+├── app/
+│   ├── Controllers/       # Auth, Dashboard, Kamar, Penyewa, Pembayaran, Laporan, Penghuni
+│   ├── Database/
+│   │   ├── Migrations/    # Skema tabel users, kamar, penyewa, pembayaran
+│   │   └── Seeds/         # Data awal akun dan contoh transaksi
+│   ├── Filters/           # RoleFilter (Proteksi hak akses admin & penghuni)
+│   ├── Models/            # Query Builder & relasi tabel
+│   └── Views/             # Antarmuka Bootstrap 5 & template PDF Dompdf
+├── database/
+│   └── db_ci4-uts.sql     # File ekspor database MySQL siap impor
+└── public/
+    ├── bootstrap/         # Aset CSS & JS Bootstrap 5 lokal
+    └── uploads/bukti/     # Direktori penyimpanan foto bukti transfer
+```
